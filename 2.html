@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>慢慢拍吧 · 摄影工作室</title>
+    <!-- Google Fonts 提升字体质感 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (免费图标库) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fefaf5;
+            color: #2d2a24;
+            line-height: 1.5;
+        }
+
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9e2d9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b7aa9a;
+            border-radius: 4px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* 头部导航 */
+        header {
+            background: rgba(254, 250, 245, 0.96);
+            backdrop-filter: blur(4px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 12px rgba(0,0,0,0.03);
+            border-bottom: 1px solid #f0e7de;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            color: #5e4b3c;
+        }
+        .logo i {
+            color: #c99e6f;
+            font-size: 1.6rem;
+            margin-right: 6px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.2rem;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #4a3b2f;
+            transition: 0.2s;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #c99e6f;
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: #5e4b3c;
+        }
+
+        /* 按钮 */
+        .btn {
+            display: inline-block;
+            background-color: #c99e6f;
+            color: white;
+            padding: 0.7rem 1.8rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.25s;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #c99e6f;
+            color: #c99e6f;
+        }
+        .btn-outline:hover {
+            background: #c99e6f;
+            color: white;
+        }
+        .btn:hover {
+            background-color: #b08658;
+            transform: translateY(-2px);
+        }
+
+        /* Hero 区 */
+        .hero {
+            text-align: center;
+            padding: 5rem 0 4rem;
+            background: linear-gradient(145deg, #fff6ed 0%, #fdebd7 100%);
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 500;
+            color: #3e2c1f;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #6b5a4b;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        .hero small {
+            display: block;
+            color: #b2906e;
+            font-style: italic;
+            margin-top: 0.8rem;
+        }
+
+        /* 通用区块 */
+        .section {
+            padding: 5rem 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            color: #3e2c1f;
+            margin-bottom: 2rem;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: #c99e6f;
+            margin: 0.8rem auto 0;
+        }
+
+        /* 作品集网格 */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.8rem;
+            margin-top: 2rem;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #ede3d8;
+            aspect-ratio: 4 / 3;
+            box-shadow: 0 12px 24px -12px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s;
+        }
+        .gallery-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.25);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.03);
+        }
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+            padding: 1rem;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+        .overlay span {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* 关于区域 */
+        .about {
+            background-color: #fff9f3;
+        }
+        .about-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+            justify-content: center;
+        }
+        .about-text {
+            flex: 1;
+            min-width: 260px;
+        }
+        .about-text p {
+            margin-bottom: 1.2rem;
+            color: #5e4f40;
+            font-size: 1.05rem;
+        }
+        .about-image {
+            flex: 1;
+            min-width: 260px;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
+        }
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* 联系区域 */
+        .contact {
+            background: #fef6ee;
+        }
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        .contact-info {
+            flex: 1;
+            background: white;
+            padding: 2rem;
+            border-radius: 28px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+        }
+        .contact-info h3 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: #3e2c1f;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            color: #5e4f40;
+        }
+        .info-item i {
+            width: 40px;
+            height: 40px;
+            background: #f3ebe2;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #c99e6f;
+            font-size: 1.2rem;
+        }
+        .contact-form {
+            flex: 1;
+            background: white;
+            padding: 2rem;
+            border-radius: 28px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid #e2d8cf;
+            border-radius: 40px;
+            font-family: inherit;
+            background: #fefcf9;
+            transition: 0.2s;
+        }
+        .form-group textarea {
+            border-radius: 24px;
+            resize: vertical;
+            min-height: 100px;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #c99e6f;
+            box-shadow: 0 0 0 3px rgba(201,158,111,0.2);
+        }
+
+        /* 模态框 lightbox */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        .modal-img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.4);
+        }
+        .close-modal {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .close-modal:hover {
+            color: #c99e6f;
+        }
+
+        /* 页脚 */
+        footer {
+            background: #2b241e;
+            color: #ddd2c4;
+            text-align: center;
+            padding: 2.5rem 0;
+        }
+        .social-icons {
+            margin: 1rem 0 0.5rem;
+        }
+        .social-icons a {
+            color: #ddd2c4;
+            margin: 0 0.8rem;
+            font-size: 1.3rem;
+            transition: 0.2s;
+            display: inline-block;
+        }
+        .social-icons a:hover {
+            color: #c99e6f;
+            transform: translateY(-3px);
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+                padding: 1.5rem 0 0.5rem;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            .section {
+                padding: 3rem 0;
+            }
+            .section-title {
+                font-size: 1.9rem;
+            }
+            .gallery {
+                gap: 1rem;
+            }
+            .contact-wrapper {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-camera-retro"></i> 慢慢拍吧
+                </div>
+                <div class="menu-toggle" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#home" class="active">首页</a></li>
+                    <li><a href="#portfolio">作品集</a></li>
+                    <li><a href="#about">关于</a></li>
+                    <li><a href="#contact">联系</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero 区域 -->
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>慢慢拍吧 · 摄影工作室</h1>
+                <p>放慢脚步，凝视瞬间 —— 用镜头讲述你的故事</p>
+                <a href="#portfolio" class="btn">浏览作品 <i class="fas fa-arrow-right"></i></a>
+                <small>人像 · 纪实 · 自然 · 艺术</small>
+            </div>
+        </section>
+
+        <!-- 作品集区域 (动态加载 + 模态框) -->
+        <section id="portfolio" class="section">
+            <div class="container">
+                <h2 class="section-title">摄影故事集</h2>
+                <div class="gallery" id="galleryGrid">
+                    <!-- 作品卡片会通过js动态生成，方便替换和维护 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 关于工作室 -->
+        <section id="about" class="section about">
+            <div class="container">
+                <h2 class="section-title">关于慢慢拍吧</h2>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p>「慢慢拍吧」成立于2026年，由五位热爱纪实与人像的摄影爱好者共同创立。我们相信，最好的照片往往诞生于“慢”的过程——慢下来观察、慢下来感受、慢下来与镜头前的人建立真实的连接。</p>
+                        <p>工作室提供定制化拍摄服务：个人写真、情侣纪念、家庭纪实、品牌商业影像。我们不使用流水线式摆拍，而是用自然光与真实情感，捕捉属于你独一无二的高光时刻。</p>
+                        <p><strong>风格关键词：</strong> 胶片质感｜自然光影｜情绪叙事｜真实灵动</p>
+                        <a href="#contact" class="btn btn-outline" style="margin-top: 0.5rem;">预约拍摄 →</a>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://picsum.photos/id/20/600/450" alt="工作室环境" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系 & 预约 -->
+        <section id="contact" class="section contact">
+            <div class="container">
+                <h2 class="section-title">留下你的故事</h2>
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <h3>📸 一起慢慢创作</h3>
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>厦门市·思明区 </span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+86 173 0596 9266</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>356358005@qq.com</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fab fa-weixin"></i>
+                            <span>慢慢拍吧一一(ID: liupanlixiezhang)</span>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <input type="text" id="name" placeholder="您的姓名 *" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="email" placeholder="电子邮箱 *" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="message" placeholder="说说你想拍摄的风格或想法 ..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn">发送预约意向</button>
+                            <div id="formFeedback" style="margin-top: 1rem; font-size: 0.9rem;"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="social-icons">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="小红书"><i class="fab fa-xiaohongshu"></i></a>
+                <a href="#" aria-label="微博"><i class="fab fa-weibo"></i></a>
+                <a href="#" aria-label="豆瓣"><i class="fab fa-douban"></i></a>
+            </div>
+            <p>© 2026 慢慢拍吧摄影工作室 | 慢下来，看见光</p>
+        </div>
+    </footer>
+
+    <!-- 模态框 (lightbox) -->
+    <div id="lightbox" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-img" id="modalImg" src="" alt="放大的摄影作品">
+    </div>
+
+    <script>
+        // ---------- 作品数据 ----------
+        // 实际使用时替换为自己的作品图片URL和标题
+        const portfolioItems = [
+            { img: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/MEgS8bGVxB1Pz1HtasA34nrVN5P9apqHOeVvOShibeGOr8SqhNTfZzc7Iy3YwPMopApFwUmAdTHAAh8ErFv10lpxQABb2RSUxWAicDhTicD2ib0/640?wx_fmt=jpeg&tp=wxpic&wxfrom=5&wx_lazy=1#imgIndex=11https://mmbiz.qpic.cn/mmbiz_jpg/MEgS8bGVxB3oZDzGxvEa7kJG6wzdOyu7feTkQ4jjKkkdJ9RjPot905WC5pqQicDfndRS1TgeDe6ickeHtEibesnKbRvLPiaO6iayO25yvCDfuzZ4/640?wx_fmt=jpeg&tp=wxpic&wxfrom=5&wx_lazy=1#imgIndex=5https://mmbiz.qpic.cn/sz_mmbiz_jpg/MEgS8bGVxB1Pz1HtasA34nrVN5P9apqHOeVvOShibeGOr8SqhNTfZzc7Iy3YwPMopApFwUmAdTHAAh8ErFv10lpxQABb2RSUxWAicDhTicD2ib0/640?wx_fmt=jpeg&tp=wxpic&wxfrom=5&wx_lazy=1#imgIndex=11", title: "黄昏·垂柳" },
+            { img: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/MEgS8bGVxB1cVz3nicmXUjeWNiamc7AOveictrmEBtqtBwSDU5SwcgbyrLKFdOPPEoRia2Xlzh4gFmYdV4mib5HhwTYSZaOr5EgII7A2BzWrJibso/640?wx_fmt=jpeg&tp=wxpic&wxfrom=5&wx_lazy=1#imgIndex=6", title: "光影·人间烟火" },
+            { img: "https://mmbiz.qpic.cn/sz_mmbiz_png/5Ic0DUIZOmYVEuspcSHB1ibicYxPYUBmbF9ukyXxAicWngopVElmqG7V7OlAPyAEHBF0ClGc2aMmnXLd815UaVIYdD7mbO0xLZk1ZTLeEvkTZk/640?wx_fmt=png&from=appmsg&tp=wxpic&wxfrom=5&wx_lazy=1#imgIndex=1", title: "美食·清欢" },
+            { img: "https://picsum.photos/id/30/800/600", title: "茶园晨雾" },
+            { img: "https://picsum.photos/id/96/800/600", title: "平凡瞬间" },
+            { img: "https://picsum.photos/id/42/800/600", title: "钢琴师" },
+            { img: "https://picsum.photos/id/20/800/600", title: "书店一角" },
+            { img: "https://picsum.photos/id/26/800/600", title: "城市漫游" },
+            { img: "https://picsum.photos/id/38/800/600", title: "婚礼·誓言" }
+        ];
+
+        // 渲染作品集网格
+        function renderGallery() {
+            const gallery = document.getElementById('galleryGrid');
+            if (!gallery) return;
+            gallery.innerHTML = '';
+            portfolioItems.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'gallery-item';
+                card.setAttribute('data-img', item.img);
+                card.setAttribute('data-title', item.title);
+                card.innerHTML = `
+                    <img src="${item.img}" alt="${item.title}" loading="lazy">
+                    <div class="overlay"><span>${item.title}</span></div>
+                `;
+                card.addEventListener('click', () => openLightbox(item.img, item.title));
+                gallery.appendChild(card);
+            });
+        }
+
+        // Lightbox 模态框
+        const modal = document.getElementById('lightbox');
+        const modalImg = document.getElementById('modalImg');
+        const closeModalBtn = document.querySelector('.close-modal');
+
+        function openLightbox(imgSrc, title) {
+            modal.style.display = 'flex';
+            modalImg.src = imgSrc;
+            modalImg.alt = title || '摄影作品';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        // 事件绑定
+        if (modal) {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeLightbox();
+            });
+            closeModalBtn.addEventListener('click', closeLightbox);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.style.display === 'flex') {
+                    closeLightbox();
+                }
+            });
+        }
+
+        // 移动端菜单切换
+        function initMobileMenu() {
+            const toggle = document.getElementById('mobile-menu');
+            const navLinks = document.getElementById('nav-links');
+            if (toggle && navLinks) {
+                toggle.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                });
+                // 点击菜单项后收起菜单
+                navLinks.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navLinks.classList.remove('active');
+                    });
+                });
+            }
+        }
+
+        // 平滑滚动 & 高亮激活导航
+        function initSmoothScroll() {
+            const links = document.querySelectorAll('.nav-links a');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const target = document.getElementById(targetId);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        history.pushState(null, null, `#${targetId}`);
+                        // 更新active样式
+                        links.forEach(l => l.classList.remove('active'));
+                        this.classList.add('active');
+                    }
+                });
+            });
+            // 滚动监听高亮
+            window.addEventListener('scroll', () => {
+                let current = '';
+                const sections = document.querySelectorAll('section');
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    const sectionBottom = sectionTop + section.offsetHeight;
+                    if (window.scrollY >= sectionTop && window.scrollY < sectionBottom) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                links.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // 联系表单提交模拟
+        function initContactForm() {
+            const form = document.getElementById('contactForm');
+            const feedback = document.getElementById('formFeedback');
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('name').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    const msg = document.getElementById('message').value.trim();
+                    if (!name || !email || !msg) {
+                        feedback.innerHTML = '<span style="color: #c78b4b;">请填写完整信息哦～</span>';
+                        return;
+                    }
+                    feedback.innerHTML = '<span style="color: #b08658;">✨ 感谢留言！慢慢拍吧会尽快与你联系。</span>';
+                    form.reset();
+                    setTimeout(() => {
+                        feedback.innerHTML = '';
+                    }, 4000);
+                });
+            }
+        }
+
+        // 页面加载后执行
+        document.addEventListener('DOMContentLoaded', () => {
+            renderGallery();
+            initMobileMenu();
+            initSmoothScroll();
+            initContactForm();
+
+            // 若url存在hash，滚动到对应区块
+            if (window.location.hash) {
+                const id = window.location.hash.substring(1);
+                const element = document.getElementById(id);
+                if (element) {
+                    setTimeout(() => {
+                        element.scrollIntoView({ behavior: 'smooth' });
+                    }, 100);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
